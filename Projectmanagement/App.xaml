@@ -1,0 +1,22 @@
+﻿<Application x:Class="Projectmanagement.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Projectmanagement"
+             StartupUri="MainWindow.xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:vm="clr-namespace:Projectmanagement.ViewModels">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemeResources />
+                <ui:XamlControlsResources />
+            </ResourceDictionary.MergedDictionaries>
+            <vm:MainViewViewModel x:Key="MainViewModel"/>
+            <vm:MainViewViewModel x:Key="MainViewViewModel"/>
+            <Style TargetType="AccessText">
+                <Setter Property="Margin" Value="0,10,0,5"/>
+            </Style>
+            
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
