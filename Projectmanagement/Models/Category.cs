@@ -21,7 +21,7 @@ namespace Projectmanagement.Models
         public string Description { get; set; } = string.Empty;
 
         [NotMapped]
-        public ImageSource FileIcon => Helper.FileIcon.GetImageSourceByExtension(fileExtension ?? ".txt");
+        public ImageSource FileIcon => Helper.FileIcon.GetImageSourceByExtension(fileExtension ?? ".txt")!;
         
         private string? fileExtension = ".txt";
         public string? FileExtension

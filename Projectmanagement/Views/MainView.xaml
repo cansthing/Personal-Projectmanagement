@@ -58,7 +58,7 @@
                                 Margin="8">
                             <Button.ContextMenu>
                                 <ContextMenu>
-                                    <MenuItem Header="Löschen" Icon="Delete"
+                                    <MenuItem Header="Löschen" Icon="Remove"
                                               Command="{Binding DeleteCommand}"/>
                                 </ContextMenu>
                             </Button.ContextMenu>
@@ -72,17 +72,6 @@
                                 <DropShadowEffect BlurRadius="8" Opacity="0.2"/>
                             </Border.Effect>
 
-                            <Border.ContextMenu>
-                                <ContextMenu Style="{StaticResource DefaultContextMenuStyle}"
-                                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                                    <MenuItem Header="Bearbeiten"
-                                              Command="{Binding DataContext.EditCategoryDialogCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                              CommandParameter="{Binding}" />
-                                    <MenuItem Header="Löschen"
-                                              Command="{Binding DataContext.DeleteCategoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                              CommandParameter="{Binding}" />
-                                </ContextMenu>
-                            </Border.ContextMenu>
 
                                 <ui:SimpleStackPanel HorizontalAlignment="Center"
                                                      VerticalAlignment="Center"

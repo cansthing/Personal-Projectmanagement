@@ -3,6 +3,7 @@ using Projectmanagement.Data;
 using Projectmanagement.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -21,8 +22,8 @@ namespace Projectmanagement.ViewModels
         }
 
 
-        private Project project = new();
-        public Project Project
+        private Project? project = new();
+        public Project? Project
         {
             get { return project; }
             set
@@ -31,18 +32,49 @@ namespace Projectmanagement.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        private ObservableCollection<Tag>? tags;
+        public ObservableCollection<Tag>? Tags
+        {
+            get 
+            { 
+                LoadTags();
+                return tags; 
+            }
+            set 
+            { 
+                tags = value;
+                OnPropertyChanged();
+            }
+        }
+        
+        private string newTag;
+        public string NewTag
+        {
+            get { return newTag; }
+            set { newTag = value;
+                OnPropertyChanged();
+            }
+        }
+
+
         public AEProjectViewModel(Project project)
         {
             Project = project;
         }
         public AEProjectViewModel(Category? category)
         {
-            Project.Category = category;
+            Project = new Project
+            {
+                CategoryId = category!.Id
+            };
+
         }
 
 
         public ICommand SaveProject => new RelayCommand(o =>
         {
+            Project!.Tags = Tags!;
             using (var db = new AppDbContext())
             {
                 if (Project.Id == 0)
@@ -52,20 +84,43 @@ namespace Projectmanagement.ViewModels
                 }
                 else
                 {
-                    var categoryInDb = db.Categories.Find(Project.Id);
-                    if (categoryInDb != null)
+                    var projectInDb = db.Projects.Find(Project.Id);
+                    if (projectInDb != null)
                     {
-                        categoryInDb.Name = Project.Name;
-                        categoryInDb.Description = Project.Description;
+                        projectInDb.Name = Project.Name;
+                        projectInDb.Description = Project.Description;
+                        db.SaveChanges();
                     }
-                    db.SaveChanges();
-
                 }
+
             }
         });
         public ICommand Escape => new RelayCommand(o =>
         {
             Project = new Project();
         });
+
+        public ICommand AddTagCommand => new RelayCommand(o => 
+        {
+            var found = Tags!.Where(t => t.Text == (o.ToString()??NewTag)).ToList();
+            if (found.Any())
+            {
+                var tag = found.First();
+                Tags!.Add(tag);
+            }
+            else
+            {
+                Tags!.Add(new Tag() { Text = NewTag });
+            }
+            SaveProject.Execute(null);
+        });
+        void LoadTags()
+        {
+            using (var db = new AppDbContext())
+            {
+                var tags = db.Tags.ToList();
+                Tags = new ObservableCollection<Tag>(tags);
+            }
+        }
     }
 }

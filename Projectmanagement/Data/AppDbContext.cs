@@ -23,16 +23,24 @@ namespace Projectmanagement.Data
             .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Projectmanager;Trusted_Connection=True;MultipleActiveResultSets=true")
             .Options)
         {
+
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Example: Many-to-many between Project and Tag
             modelBuilder.Entity<Project>()
-                .HasMany(p => p.Tags);
+                .HasMany(p => p.Tags)
+                .WithMany(t => t.Projects);
+
 
             modelBuilder.Entity<Category>()
-                .HasMany(c => c.Projects);
+                .HasMany(c => c.Projects)
+                .WithOne(p => p.Category)
+                .HasForeignKey(p => p.CategoryId)
+                .IsRequired() // Projekt muss immer eine Kategorie haben
+                .OnDelete(DeleteBehavior.Cascade); // oder Restrict, wenn du Löschen verhindern willst
+
+
 
             base.OnModelCreating(modelBuilder);
         }

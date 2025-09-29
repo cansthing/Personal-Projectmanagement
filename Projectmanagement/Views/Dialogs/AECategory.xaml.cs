@@ -23,14 +23,14 @@ namespace Projectmanagement.Views.Dialogs
     /// </summary>
     public partial class AECategory : ContentDialog
     {
-        public AECategory(Category category = null)
+        public AECategory(Category? category = null)
         {
             if(category != null)
                 DataContext = new AECategoryViewModel() { Category = category };
             else
                 DataContext = new AECategoryViewModel();
 
-            base.Title = (DataContext as AECategoryViewModel).Category.Id == 0 ? "Kategorie erstellen" : "Kategorie bearbeiten";
+            base.Title = (DataContext as AECategoryViewModel)!.Category.Id == 0 ? "Kategorie erstellen" : "Kategorie bearbeiten";
 
             InitializeComponent();
         }

@@ -11,7 +11,7 @@ namespace Projectmanagement.Exchange
     {
         private List<Receiver> receivers = new List<Receiver>();
 
-        public ElementDispatcher RegisterReceiver<T>(object receiver)
+        public ElementDispatcher RegisterReceiver<T>(object? receiver)
         {
             if (!checkIfReceiverAlreadyRegisteredForClass<T>(receiver)) // check if class already registered, if not methods can be called multiple times, as many as registered
             {
@@ -25,7 +25,7 @@ namespace Projectmanagement.Exchange
                 throw new Exception();
             return this;
         }
-        public ElementDispatcher RegisterReceiver<T, TReturn>(object receiver)
+        public ElementDispatcher RegisterReceiver<T, TReturn>(object? receiver)
         {
             if (!checkIfReceiverAlreadyRegisteredForClass<T, TReturn>(receiver)) // check if class already registered, if not methods can be called multiple times, as many as registered
             {
@@ -40,7 +40,7 @@ namespace Projectmanagement.Exchange
                 return new ElementDispatcher();
             return this;
         }
-        private bool checkIfReceiverAlreadyRegisteredForClass<T>(object receiver)
+        private bool checkIfReceiverAlreadyRegisteredForClass<T>(object? receiver)
         {
             var alreadyRegisteredObjects = receivers.Where(r => r.ReceivingType == typeof(T))
                                                     .Where(r => r.ReturningType == null);
@@ -52,7 +52,7 @@ namespace Projectmanagement.Exchange
             }
             return false;
         }
-        private bool checkIfReceiverAlreadyRegisteredForClass<T, TReturn>(object receiver)
+        private bool checkIfReceiverAlreadyRegisteredForClass<T, TReturn>(object? receiver)
         {
             var alreadyRegisteredObjects = receivers.Where(r => r.ReceivingType == typeof(T))
                                                     .Where(r => r.ReturningType == typeof(TReturn));
@@ -70,7 +70,7 @@ namespace Projectmanagement.Exchange
             {
                 if (receiverObject.ReceiverObject is IObjectReceiver<T>)
                 {
-                    (receiverObject.ReceiverObject as IObjectReceiver<T>).Receive(obj);
+                    (receiverObject.ReceiverObject as IObjectReceiver<T>)!.Receive(obj);
                 }
             }
             //throw new EventNotRegisteredException();
@@ -82,10 +82,10 @@ namespace Projectmanagement.Exchange
             {
                 if (receiverObject.ReceiverObject is IObjectReceiver<T, TReturn>)
                 {
-                    return (receiverObject.ReceiverObject as IObjectReceiver<T, TReturn>).Receive(obj);
+                    return (receiverObject.ReceiverObject as IObjectReceiver<T, TReturn>)!.Receive(obj);
                 }
             }
-            return default;
+            return default!;
             //throw new EventNotRegisteredException();
         }
     }

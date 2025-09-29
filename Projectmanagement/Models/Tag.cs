@@ -10,5 +10,7 @@ namespace Projectmanagement.Models
     {
         public int Id { get; set; }
         public string Text { get; set; } = string.Empty;
+
+        public ICollection<Project> Projects { get; set; }
     }
 }

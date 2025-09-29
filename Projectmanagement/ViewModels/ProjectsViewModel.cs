@@ -1,4 +1,5 @@
-﻿using Projectmanagement.Commands;
+﻿using Microsoft.EntityFrameworkCore;
+using Projectmanagement.Commands;
 using Projectmanagement.Data;
 using Projectmanagement.Models;
 using Projectmanagement.Views.Dialogs;
@@ -9,6 +10,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace Projectmanagement.ViewModels
@@ -16,7 +18,7 @@ namespace Projectmanagement.ViewModels
     public class ProjectsViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
-        public void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        public void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
@@ -36,7 +38,7 @@ namespace Projectmanagement.ViewModels
         });
         public ICommand CreateProjectCommand => new RelayCommand(async o =>
         {
-            var dialog = new AEProject(Category);
+            var dialog = new AEProject(Category!);
             await dialog.ShowAsync();
             LoadProjects();
         });
@@ -50,8 +52,11 @@ namespace Projectmanagement.ViewModels
         {
             using (var context = new AppDbContext())
             {
-                var catgoriesFromDb = context.Categories.ToList();
-                Category = catgoriesFromDb.Where(c=> c.Id == Category.Id).First();                
+                var catgoriesFromDb = context.Categories
+                    .Include(c=> c.Projects)
+                    .ThenInclude(p=> p.Tags)
+                    .ToList();
+                Category = catgoriesFromDb.Where(c=> c.Id == Category!.Id).First();                
             }
         }
 

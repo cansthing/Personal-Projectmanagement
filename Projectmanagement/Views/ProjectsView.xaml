@@ -23,15 +23,31 @@
         </ui:CommandBar>
         
         <ItemsControl ItemsSource="{Binding Category.Projects}"
-                      HorizontalAlignment="Stretch">
+                      HorizontalAlignment="Stretch"
+                      Grid.Row="1">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <UniformGrid Columns="6" Margin="10"/>
+                    <ui:LayoutPanel />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    
+                    <Button Style="{DynamicResource DefaultButtonStyle}"
+                            Command="{Binding OpenProjectCommand}"
+                            HorizontalAlignment="Stretch"
+                            Margin="8">
+                        <Border
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                            <Grid>
+                                <ui:SimpleStackPanel>
+                                    <ui:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xF591;"/>
+                                    <TextBlock Text="{Binding Name}"/>                                    
+                                </ui:SimpleStackPanel>
+                                
+                            </Grid>
+                        </Border>
+                    </Button>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

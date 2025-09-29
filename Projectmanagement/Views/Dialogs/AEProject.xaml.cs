@@ -41,5 +41,11 @@ namespace Projectmanagement.Views.Dialogs
         {
             base.Title = (DataContext as AEProjectViewModel)!.Project.Id == 0 ? "Projekt erstellen" : "Projekt bearbeiten";
         }
+
+        private void AutoSuggestBox_DragEnter(object sender, DragEventArgs e)
+        {
+            AEProjectViewModel dataContext = (AEProjectViewModel)DataContext;
+            dataContext.AddTagCommand.Execute(null);
+        }
     }
 }
